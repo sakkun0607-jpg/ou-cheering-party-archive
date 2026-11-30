@@ -3958,10 +3958,9 @@ footer {
 
 
 .cheer-message-photo {
-    width: 160px;
-    height: 205px;
-
-    background: #eeeeee;
+    width: 280px;
+    height: 210px;
+    background: transparent;
 
     display: flex;
 
@@ -4311,9 +4310,9 @@ footer {
 
 
     .cheer-message-photo {
-        width: 130px;
-
-        height: 170px;
+        width: min(100%, 360px);
+        height: auto;
+        aspect-ratio: 4 / 3;
     }
 
 
