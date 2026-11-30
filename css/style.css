@@ -3976,6 +3976,13 @@ footer {
     letter-spacing: 0.2em;
 }
 
+.cheer-message-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 
 .cheer-message-text {
     max-width: 650px;
@@ -3988,6 +3995,12 @@ footer {
     line-height: 2.2;
 
     margin: 0 0 25px;
+}
+
+.cheer-message-text .cheer-message-signature {
+    margin-top: 1.5rem;
+    text-align: right;
+    font-weight: 600;
 }
 
 
