@@ -3954,7 +3954,7 @@ footer {
 .cheer-message {
     display: grid;
 
-    grid-template-columns: 160px 1fr;
+    grid-template-columns: 220px 1fr;
 
     gap: 45px;
 
@@ -3965,6 +3965,7 @@ footer {
 .cheer-message-photo {
     width: 220px;
     height: 275px;
+    margin-left: -18px;
     background: transparent;
 
     display: flex;
@@ -4319,6 +4320,7 @@ footer {
         width: min(100%, 240px);
         height: auto;
         aspect-ratio: 4 / 5;
+        margin-left: 0;
     }
 
 
