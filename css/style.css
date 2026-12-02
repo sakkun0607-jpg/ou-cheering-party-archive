@@ -4558,6 +4558,13 @@ footer {
     letter-spacing: 0.2em;
 }
 
+.band-message-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 
 .band-message-text {
     max-width: 650px;
@@ -4570,6 +4577,12 @@ footer {
     line-height: 2.2;
 
     margin: 0 0 25px;
+}
+
+.band-message-text .band-message-signature {
+    margin-top: 1.5rem;
+    text-align: right;
+    font-weight: 600;
 }
 
 
