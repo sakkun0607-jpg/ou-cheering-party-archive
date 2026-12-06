@@ -12,8 +12,7 @@
     <style>
         :root { color-scheme: dark; font-family: "Noto Serif JP", serif; }
         * { box-sizing: border-box; }
-        body { position: relative; isolation: isolate; min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 2rem 1.25rem; color: #fff; background: #111; }
-        body::before { position: fixed; inset: 0; z-index: -1; content: ""; background-image: linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .58)), url("images/hata3.jpg"); background-size: cover; background-position: center 55%; opacity: .72; transform: scale(1.08); }
+        body { min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 2rem 1.25rem; color: #fff; background-color: #111; background-image: linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .58)), url("images/hata3.jpg"); background-position: center, center 55%; background-size: cover; background-attachment: fixed; }
         main { width: min(100%, 760px); padding: clamp(2.5rem, 8vw, 5.5rem) clamp(1.5rem, 7vw, 4.5rem); border-block: 1px solid rgba(201, 168, 79, .65); text-align: center; background: rgba(12, 18, 28, .58); }
         .mark { margin: 0 0 1.5rem; color: #d1b45d; font-family: sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .24em; }
         .crest { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; margin: 0 auto 2rem; border: 1px solid #c9a84f; color: #d1b45d; font-size: 2rem; }
