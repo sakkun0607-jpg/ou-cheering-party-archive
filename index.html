@@ -6,17 +6,21 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#101a2b">
     <title>一時休止のお知らせ｜大阪大学応援団</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { color-scheme: dark; font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; }
+        :root { color-scheme: dark; font-family: "Noto Serif JP", serif; }
         * { box-sizing: border-box; }
-        body { min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 2rem 1.25rem; color: #f6f4ef; background: radial-gradient(ellipse at 50% 0%, #26344b 0%, #101a2b 58%, #0b1220 100%); }
-        main { width: min(100%, 680px); padding: clamp(2.5rem, 8vw, 5.5rem) clamp(1.5rem, 7vw, 4.5rem); border: 1px solid rgba(198, 170, 93, .55); text-align: center; background: rgba(9, 15, 25, .48); }
-        .mark { margin: 0 0 1.5rem; color: #c6aa5d; font-size: .8rem; letter-spacing: .24em; }
-        .crest { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; margin: 0 auto 2rem; border: 1px solid #c6aa5d; color: #c6aa5d; font-family: serif; font-size: 2rem; }
-        h1 { margin: 0; font-family: serif; font-size: clamp(1.7rem, 6vw, 2.5rem); font-weight: 500; line-height: 1.55; letter-spacing: .06em; }
-        .rule { width: 3rem; height: 1px; margin: 1.75rem auto; background: #c6aa5d; }
-        .message { margin: 0; font-size: clamp(.98rem, 3.5vw, 1.1rem); line-height: 2; letter-spacing: .04em; }
-        .signature { margin: 2.5rem 0 0; color: #d8c78d; font-size: .85rem; letter-spacing: .1em; }
+        body { position: relative; isolation: isolate; min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 2rem 1.25rem; color: #fff; background: #111; }
+        body::before { position: fixed; inset: 0; z-index: -1; content: ""; background-image: linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .58)), url("images/hata3.jpg"); background-size: cover; background-position: center 55%; opacity: .72; transform: scale(1.08); }
+        main { width: min(100%, 760px); padding: clamp(2.5rem, 8vw, 5.5rem) clamp(1.5rem, 7vw, 4.5rem); border-block: 1px solid rgba(201, 168, 79, .65); text-align: center; background: rgba(12, 18, 28, .58); }
+        .mark { margin: 0 0 1.5rem; color: #d1b45d; font-family: sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .24em; }
+        .crest { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; margin: 0 auto 2rem; border: 1px solid #c9a84f; color: #d1b45d; font-size: 2rem; }
+        h1 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.5rem); font-weight: 500; line-height: 1.65; letter-spacing: .06em; }
+        .rule { width: 3rem; height: 1px; margin: 1.75rem auto; background: #c9a84f; }
+        .message { margin: 0; font-size: clamp(.98rem, 3.5vw, 1.1rem); line-height: 2; letter-spacing: .04em; text-shadow: 0 1px 8px #000; }
+        .signature { margin: 2.5rem 0 0; color: #e0c76f; font-size: .9rem; letter-spacing: .1em; }
     </style>
 </head>
 <body>
