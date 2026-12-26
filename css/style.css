@@ -3676,7 +3676,7 @@ footer {
             rgba(0, 0, 0, 0.4),
             rgba(0, 0, 0, 0.6)
         ),
-        url("../images/daiti-nana.png" );
+        url("../images/daiti-nana.jpg" );
 
     background-size: cover;
     background-position: center;
@@ -6245,10 +6245,34 @@ body.member-modal-open {
 
 .activity-report-card {
     direction: ltr;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     border: 1px solid #d8d8d8;
     background: #ffffff;
     padding: 35px;
     margin: 0;
+}
+
+.activity-report-thumbnail {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 0 0 1.25rem;
+    overflow: hidden;
+    background: #e8e5de;
+}
+
+.activity-report-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.activity-report-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .activity-report-card:hover {
@@ -6484,11 +6508,42 @@ body.member-modal-open {
 @media (max-width: 700px) {
 
     #activityReports {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .activity-report-card {
-        padding: 25px 20px;
+        display: grid;
+        grid-template-columns: minmax(6rem, 38%) minmax(0, 1fr);
+        align-items: start;
+        gap: 0.85rem;
+        padding: 1rem;
+    }
+
+    .activity-report-thumbnail {
+        aspect-ratio: 3 / 4;
+        margin: 0;
+        align-self: stretch;
+        min-height: 8rem;
+    }
+
+    .activity-report-content {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .activity-report-content h3 {
+        margin-top: 0;
+        font-size: 1rem;
+        line-height: 1.55;
+    }
+
+    .activity-report-content .activity-report-body {
+        font-size: 0.88rem;
+        line-height: 1.7;
+    }
+
+    .activity-report-card:not(:has(.activity-report-thumbnail)) {
+        display: block;
     }
 
     .past-activity-reports-button {
@@ -6636,4 +6691,167 @@ body.member-modal-open {
         background-position: center;
         background-size: contain;
     }
+}
+
+.privacy-policy-page {
+    width: min(100% - 2.5rem, 900px);
+    margin: 0 auto;
+    padding: clamp(7rem, 12vw, 10rem) 0 6rem;
+    color: #171717;
+}
+
+.privacy-policy-page h1 {
+    margin: 0 0 1.5rem;
+    font-family: "Noto Serif JP", serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1.35;
+}
+
+.privacy-policy-intro {
+    margin: 0 0 3rem;
+    font-size: 1.05rem;
+    line-height: 2;
+}
+
+.privacy-policy-section {
+    margin: 0 0 2.5rem;
+}
+
+.privacy-policy-section h2 {
+    margin: 0 0 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(20, 38, 83, 0.22);
+    font-family: "Noto Serif JP", serif;
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+}
+
+.privacy-policy-section p {
+    margin: 0 0 1rem;
+    font-size: 0.98rem;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.privacy-policy-section a {
+    color: #1e376f;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.privacy-policy-date {
+    margin-top: 3rem;
+    text-align: right;
+    color: #5d5d5d;
+    font-size: 0.9rem;
+}
+
+.privacy-policy-link {
+    margin: 0 0 0.75rem;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.privacy-policy-link a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+@media (max-width: 600px) {
+    .privacy-policy-page {
+        width: calc(100% - 2rem);
+        padding-top: 6.5rem;
+        padding-bottom: 4rem;
+    }
+
+    .privacy-policy-intro,
+    .privacy-policy-section p {
+        font-size: 0.92rem;
+    }
+}
+
+.home-festival-notice {
+    padding: clamp(2rem, 5vw, 4rem) 1.25rem;
+    background: #101d36;
+    color: #fff;
+}
+
+.home-festival-inner {
+    display: block;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid rgba(210, 179, 100, 0.7);
+    text-align: center;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.home-festival-inner:hover,
+.home-festival-inner:focus-visible {
+    border-color: #e1c47d;
+    background-color: #1a2c4b;
+}
+
+.home-festival-label {
+    margin: 0 0 0.75rem;
+    color: #e1c47d;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+}
+
+.home-festival-inner h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.8rem, 5vw, 3.4rem);
+    line-height: 1.35;
+}
+
+.home-festival-inner > p:not(.home-festival-label) {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.home-festival-more {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #e1c47d;
+    font-size: 0.9rem;
+}
+
+.festival-page {
+    min-height: 75vh;
+    padding: clamp(7rem, 12vw, 11rem) max(1.25rem, calc((100% - 900px) / 2)) 5rem;
+    background: #f5f3ee;
+    color: #17233a;
+}
+
+.festival-page-heading {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #b79a55;
+}
+
+.festival-page-heading .home-festival-label {
+    color: #806524;
+}
+
+.festival-page-heading h1 {
+    margin: 0;
+    font-size: clamp(1.9rem, 5vw, 3.5rem);
+    line-height: 1.4;
+}
+
+.festival-page-content {
+    padding: 2.5rem 0;
+    line-height: 1.9;
+}
+
+.festival-page-content h2 {
+    font-size: clamp(1.3rem, 3vw, 2rem);
+}
+
+.festival-home-link {
+    color: #172b50;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
