@@ -6812,6 +6812,11 @@ body.member-modal-open {
     line-height: 1.8;
 }
 
+.welcome-years-section[hidden],
+.performance-other[hidden] {
+    display: none !important;
+}
+
 .home-festival-more {
     display: inline-block;
     margin-top: 1rem;
