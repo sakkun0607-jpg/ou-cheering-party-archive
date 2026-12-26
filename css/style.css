@@ -6855,3 +6855,15 @@ body.member-modal-open {
     text-decoration: underline;
     text-underline-offset: 0.2em;
 }
+
+.project-pause-estimate {
+    margin: 1rem 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid #b79a55;
+    border-radius: 8px;
+}
+.project-pause-estimate h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.project-pause-estimate p { line-height: 1.6; }
+.project-pause-estimate label { display: block; margin-top: .6rem; }
+.project-pause-estimate input { max-width: 100%; }
+.project-pause-estimate p:last-child { font-size: .85rem; }

@@ -3398,3 +3398,64 @@ function getWelcomeYearBlockPosition(block, index, blockCount) {
         width: savedWidth !== null && savedWidth !== undefined && Number.isFinite(Number(savedWidth)) ? Number(savedWidth) : 88
     };
 }
+
+(function installProjectPauseEstimate() {
+    const editors = [
+        document.getElementById("activityEditorArea"),
+        document.getElementById("welcomeEditorArea"),
+        document.getElementById("welcomeYearPageAdmin")
+    ];
+    const storageKey = "supabasePauseWarningDate";
+    function readDate() {
+        try { return localStorage.getItem(storageKey) || ""; }
+        catch { return ""; }
+    }
+    function writeDate(value) {
+        try {
+            if (value) localStorage.setItem(storageKey, value);
+            else localStorage.removeItem(storageKey);
+            return true;
+        } catch { return false; }
+    }
+    function dayNumber(date) {
+        return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+    }
+    editors.filter(Boolean).forEach((editor, index) => {
+        const box = document.createElement("section");
+        box.className = "project-pause-estimate";
+        const title = document.createElement("h3");
+        title.textContent = "Supabaseの停止目安";
+        const status = document.createElement("p");
+        status.setAttribute("role", "status");
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "date";
+        input.id = "projectPauseWarningDate" + index;
+        label.htmlFor = input.id;
+        label.textContent = "停止警告メールの受信日";
+        input.value = readDate();
+        const note = document.createElement("p");
+        note.textContent = "受信日から約1週間を目安に計算します。実際の停止日は変わる場合があります。入力はこのブラウザーに保存されます。";
+        function update() {
+            if (!input.value) {
+                status.textContent = "停止までの日数は未確認です。警告メールが届いた場合は受信日を入力してください。";
+                return;
+            }
+            const parts = input.value.split("-").map(Number);
+            const warning = new Date(parts[0], parts[1] - 1, parts[2]);
+            const remaining = dayNumber(warning) + 7 - dayNumber(new Date());
+            status.textContent = remaining > 0 ? "停止目安まで約 " + remaining + " 日" :
+                remaining === 0 ? "停止目安は今日です。" : "停止目安の日を過ぎています。Supabaseの画面で状態を確認してください。";
+        }
+        input.addEventListener("change", () => {
+            const saved = writeDate(input.value);
+            update();
+            if (!saved) status.textContent += " このブラウザーには保存できませんでした。";
+        });
+        box.append(title, status, label, input, note);
+        const heading = editor.querySelector("h2");
+        if (heading) heading.after(box);
+        else editor.prepend(box);
+        update();
+    });
+})();
