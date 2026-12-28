@@ -6877,3 +6877,4 @@ body.member-modal-open {
 .project-pause-estimate label { display: block; margin-top: .6rem; }
 .project-pause-estimate input { max-width: 100%; }
 .project-pause-estimate p:last-child { font-size: .85rem; }
+.support-description { line-height: 1.9; margin: 1rem 0 1.5rem; }
